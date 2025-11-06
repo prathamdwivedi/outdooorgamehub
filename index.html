@@ -1,0 +1,1859 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Outdoor Games Hub</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        /* Overlay for better text readability */
+        linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+        /* Real outdoor sports field image */
+        url('https://images.unsplash.com/photo-1551698618-1dfe5d97d256?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      opacity: 0.4;
+      z-index: -1;
+      pointer-events: none;
+      animation: subtleFloat 20s ease-in-out infinite;
+    }
+
+    @keyframes subtleFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      25% { transform: translateY(-2px) rotate(0.5deg); }
+      50% { transform: translateY(0px) rotate(0deg); }
+      75% { transform: translateY(2px) rotate(-0.5deg); }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    .container {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navigation */
+    nav {
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity 0.3s;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.7;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 6rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      opacity: 0.1;
+      background-color: transparent;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin: 0 0 1rem 0;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      margin: 0 0 2rem 0;
+      opacity: 0.9;
+    }
+
+    .cta-button {
+      padding: 1rem 2.5rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Featured Games Section */
+    .featured-section {
+      padding: 5rem 2rem;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      margin: 0 0 3rem 0;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .game-card {
+      border-radius: 20px;
+      padding: 2rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .game-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .game-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .game-card h3 {
+      font-size: 1.5rem;
+      margin: 0 0 1rem 0;
+    }
+
+    .game-card p {
+      margin: 0 0 1rem 0;
+      line-height: 1.6;
+      opacity: 0.9;
+    }
+
+    .game-meta {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    /* Benefits Section */
+    .benefits-section {
+      padding: 5rem 2rem;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 3rem auto 0;
+    }
+
+    .benefit-card {
+      text-align: center;
+      padding: 2rem;
+      border-radius: 15px;
+      transition: transform 0.3s;
+    }
+
+    .benefit-card:hover {
+      transform: scale(1.05);
+    }
+
+    .benefit-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .benefit-card h4 {
+      font-size: 1.25rem;
+      margin: 0 0 0.5rem 0;
+    }
+
+    .benefit-card p {
+      margin: 0;
+      opacity: 0.8;
+    }
+
+    /* Equipment Section */
+    .equipment-section {
+      padding: 5rem 2rem;
+    }
+
+    .equipment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 3rem auto 0;
+    }
+
+    .equipment-card {
+      text-align: center;
+      padding: 2.5rem 2rem;
+      border-radius: 20px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .equipment-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .equipment-icon {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .equipment-card h4 {
+      font-size: 1.3rem;
+      margin: 0 0 1rem 0;
+    }
+
+    .equipment-card p {
+      margin: 0;
+      opacity: 0.8;
+      line-height: 1.6;
+    }
+
+    /* Players Section */
+    .players-section {
+      padding: 5rem 2rem;
+    }
+
+    .players-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 3rem auto 0;
+    }
+
+    .player-card {
+      padding: 2rem;
+      border-radius: 20px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .player-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .player-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      font-weight: bold;
+    }
+
+    .player-card h4 {
+      font-size: 1.3rem;
+      margin: 0 0 0.5rem 0;
+    }
+
+    .player-sport {
+      font-size: 0.9rem;
+      opacity: 0.7;
+      margin: 0 0 1rem 0;
+      font-weight: 500;
+    }
+
+    .player-card p {
+      margin: 0 0 1.5rem 0;
+      opacity: 0.8;
+      line-height: 1.6;
+    }
+
+    .wiki-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .wiki-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .game-wiki-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      margin-top: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .game-wiki-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Shopping Section */
+    .shopping-section {
+      padding: 5rem 2rem;
+    }
+
+    .shopping-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 3rem auto 0;
+    }
+
+    .shop-card {
+      padding: 2rem;
+      border-radius: 20px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .shop-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .shop-logo {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .shop-card h4 {
+      font-size: 1.3rem;
+      margin: 0 0 1rem 0;
+    }
+
+    .shop-card p {
+      margin: 0 0 1.5rem 0;
+      opacity: 0.8;
+      line-height: 1.6;
+    }
+
+    .shop-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .shop-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Stadiums Section */
+    .stadiums-section {
+      padding: 5rem 2rem;
+    }
+
+    .stadiums-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 3rem auto 0;
+    }
+
+    .stadium-card {
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .stadium-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .stadium-image {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stadium-image::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,0.2) 0%, transparent 50%),
+        radial-gradient(circle at 70% 70%, rgba(255,255,255,0.1) 0%, transparent 50%);
+    }
+
+    .stadium-content {
+      padding: 2rem;
+    }
+
+    .stadium-card h4 {
+      font-size: 1.4rem;
+      margin: 0 0 0.5rem 0;
+    }
+
+    .stadium-location {
+      font-size: 0.9rem;
+      opacity: 0.7;
+      margin: 0 0 1rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .stadium-card p {
+      margin: 0 0 1.5rem 0;
+      opacity: 0.8;
+      line-height: 1.6;
+    }
+
+    .stadium-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .map-link, .directions-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      font-size: 0.9rem;
+    }
+
+    .map-link:hover, .directions-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .stadium-specs {
+      display: flex;
+      gap: 1rem;
+      margin: 1rem 0;
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+
+    .spec-item {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    /* Tips Section */
+    .tips-section {
+      padding: 5rem 2rem;
+    }
+
+    .tips-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 3rem auto 0;
+    }
+
+    .tip-card {
+      padding: 2rem;
+      border-radius: 15px;
+      transition: transform 0.3s;
+      position: relative;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .tip-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .tip-number {
+      position: absolute;
+      top: -15px;
+      left: 2rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .tip-card h4 {
+      font-size: 1.25rem;
+      margin: 1rem 0 0.5rem 0;
+    }
+
+    .tip-card p {
+      margin: 0;
+      opacity: 0.8;
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    footer {
+      padding: 3rem 2rem;
+      text-align: center;
+      margin-top: auto;
+    }
+
+    footer p {
+      margin: 0;
+      opacity: 0.8;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero p {
+        font-size: 1.1rem;
+      }
+
+      .nav-links {
+        gap: 1rem;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .stadium-actions {
+        flex-direction: column;
+      }
+
+      .map-link, .directions-link {
+        justify-content: center;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="container"><!-- Navigation -->
+   <nav id="nav">
+    <div class="logo" id="logo"><span>⚽</span> <span id="site-title">Outdoor Games Hub</span>
+    </div>
+    <ul class="nav-links" id="nav-links">
+     <li><a href="#games">Games</a></li>
+     <li><a href="#benefits">Benefits</a></li>
+     <li><a href="#equipment">Equipment</a></li>
+     <li><a href="#players">Players</a></li>
+     <li><a href="#shopping">Shop</a></li>
+     <li><a href="#stadiums">Stadiums</a></li>
+     <li><a href="#tips">Tips</a></li>
+    </ul>
+   </nav><!-- Hero Section -->
+   <section class="hero" id="hero">
+    <div class="hero-content">
+     <h1 id="hero-headline">Discover the Joy of Outdoor Play</h1>
+     <p id="hero-subheadline">Explore exciting games that bring people together, promote fitness, and create lasting memories in the great outdoors</p><button class="cta-button" id="cta-button">Explore Games</button>
+    </div>
+   </section><!-- Featured Games Section -->
+   <section class="featured-section" id="games">
+    <h2 class="section-title" id="featured-title">Popular Outdoor Games</h2>
+    <div class="games-grid">
+     <div class="game-card" id="game-card-1">
+      <div class="game-icon">
+       🏐
+      </div>
+      <h3>Volleyball</h3>
+      <p>A dynamic team sport perfect for beaches and parks. Great for building coordination and teamwork skills.</p>
+      <div class="game-meta"><span class="meta-item">👥 2-12 players</span> <span class="meta-item">⏱️ 30-60 min</span>
+      </div><a href="https://en.wikipedia.org/wiki/Volleyball" target="_blank" rel="noopener noreferrer" class="game-wiki-link"> 📖 Learn More </a>
+     </div>
+     <div class="game-card" id="game-card-2">
+      <div class="game-icon">
+       🥏
+      </div>
+      <h3>Frisbee</h3>
+      <p>Simple yet engaging, frisbee is perfect for all ages. Play casually or competitively with Ultimate Frisbee.</p>
+      <div class="game-meta"><span class="meta-item">👥 2-14 players</span> <span class="meta-item">⏱️ 20-90 min</span>
+      </div><a href="https://en.wikipedia.org/wiki/Ultimate_frisbee" target="_blank" rel="noopener noreferrer" class="game-wiki-link"> 📖 Learn More </a>
+     </div>
+     <div class="game-card" id="game-card-3">
+      <div class="game-icon">
+       🏃
+      </div>
+      <h3>Capture the Flag</h3>
+      <p>An exciting strategy game that combines running, teamwork, and tactical thinking in large outdoor spaces.</p>
+      <div class="game-meta"><span class="meta-item">👥 8-30 players</span> <span class="meta-item">⏱️ 30-60 min</span>
+      </div><a href="https://en.wikipedia.org/wiki/Capture_the_flag" target="_blank" rel="noopener noreferrer" class="game-wiki-link"> 📖 Learn More </a>
+     </div>
+     <div class="game-card" id="game-card-4">
+      <div class="game-icon">
+       🎯
+      </div>
+      <h3>Cornhole</h3>
+      <p>A relaxing bean bag toss game that's perfect for backyard gatherings and tailgate parties.</p>
+      <div class="game-meta"><span class="meta-item">👥 2-4 players</span> <span class="meta-item">⏱️ 15-30 min</span>
+      </div><a href="https://en.wikipedia.org/wiki/Cornhole" target="_blank" rel="noopener noreferrer" class="game-wiki-link"> 📖 Learn More </a>
+     </div>
+     <div class="game-card" id="game-card-5">
+      <div class="game-icon">
+       ⚽
+      </div>
+      <h3>Soccer</h3>
+      <p>The world's most popular sport. Requires minimal equipment and can be played almost anywhere.</p>
+      <div class="game-meta"><span class="meta-item">👥 2-22 players</span> <span class="meta-item">⏱️ 30-90 min</span>
+      </div><a href="https://en.wikipedia.org/wiki/Association_football" target="_blank" rel="noopener noreferrer" class="game-wiki-link"> 📖 Learn More </a>
+     </div>
+     <div class="game-card" id="game-card-6">
+      <div class="game-icon">
+       🏸
+      </div>
+      <h3>Badminton</h3>
+      <p>A fast-paced racket sport that improves reflexes and agility. Great for competitive play or casual fun.</p>
+      <div class="game-meta"><span class="meta-item">👥 2-4 players</span> <span class="meta-item">⏱️ 20-45 min</span>
+      </div><a href="https://en.wikipedia.org/wiki/Badminton" target="_blank" rel="noopener noreferrer" class="game-wiki-link"> 📖 Learn More </a>
+     </div>
+     <div class="game-card" id="game-card-7">
+      <div class="game-icon">
+       🏀
+      </div>
+      <h3>Basketball</h3>
+      <p>Shoot hoops and improve your aim! Perfect for developing hand-eye coordination and teamwork skills.</p>
+      <div class="game-meta"><span class="meta-item">👥 2-10 players</span> <span class="meta-item">⏱️ 30-60 min</span>
+      </div><a href="https://en.wikipedia.org/wiki/Basketball" target="_blank" rel="noopener noreferrer" class="game-wiki-link"> 📖 Learn More </a>
+     </div>
+     <div class="game-card" id="game-card-8">
+      <div class="game-icon">
+       🎾
+      </div>
+      <h3>Tennis</h3>
+      <p>A classic racket sport that builds endurance and precision. Play singles or doubles for varied intensity.</p>
+      <div class="game-meta"><span class="meta-item">👥 2-4 players</span> <span class="meta-item">⏱️ 45-120 min</span>
+      </div><a href="https://en.wikipedia.org/wiki/Tennis" target="_blank" rel="noopener noreferrer" class="game-wiki-link"> 📖 Learn More </a>
+     </div>
+     <div class="game-card" id="game-card-9">
+      <div class="game-icon">
+       🏈
+      </div>
+      <h3>Flag Football</h3>
+      <p>All the excitement of football without the tackles. Perfect for mixed groups and building strategic thinking.</p>
+      <div class="game-meta"><span class="meta-item">👥 6-14 players</span> <span class="meta-item">⏱️ 30-60 min</span>
+      </div><a href="https://en.wikipedia.org/wiki/Flag_football" target="_blank" rel="noopener noreferrer" class="game-wiki-link"> 📖 Learn More </a>
+     </div>
+     <div class="game-card" id="game-card-10">
+      <div class="game-icon">
+       🏓
+      </div>
+      <h3>Ping Pong</h3>
+      <p>Fast-paced table tennis that sharpens reflexes and concentration. Great for outdoor tables and tournaments.</p>
+      <div class="game-meta"><span class="meta-item">👥 2-4 players</span> <span class="meta-item">⏱️ 15-30 min</span>
+      </div><a href="https://en.wikipedia.org/wiki/Table_tennis" target="_blank" rel="noopener noreferrer" class="game-wiki-link"> 📖 Learn More </a>
+     </div>
+     <div class="game-card" id="game-card-11">
+      <div class="game-icon">
+       🎪
+      </div>
+      <h3>Obstacle Course</h3>
+      <p>Create custom challenges using natural or portable obstacles. Perfect for fitness and friendly competition.</p>
+      <div class="game-meta"><span class="meta-item">👥 1-20 players</span> <span class="meta-item">⏱️ 20-60 min</span>
+      </div><a href="https://en.wikipedia.org/wiki/Obstacle_course" target="_blank" rel="noopener noreferrer" class="game-wiki-link"> 📖 Learn More </a>
+     </div>
+     <div class="game-card" id="game-card-12">
+      <div class="game-icon">
+       🏹
+      </div>
+      <h3>Archery</h3>
+      <p>Develop focus and precision with this ancient sport. Great for building patience and concentration skills.</p>
+      <div class="game-meta"><span class="meta-item">👥 1-8 players</span> <span class="meta-item">⏱️ 30-90 min</span>
+      </div><a href="https://en.wikipedia.org/wiki/Archery" target="_blank" rel="noopener noreferrer" class="game-wiki-link"> 📖 Learn More </a>
+     </div>
+     <div class="game-card" id="game-card-13">
+      <div class="game-icon">
+       🏑
+      </div>
+      <h3>Field Hockey</h3>
+      <p>Fast-paced team sport played with sticks and a ball. Builds agility, teamwork, and strategic thinking.</p>
+      <div class="game-meta"><span class="meta-item">👥 6-22 players</span> <span class="meta-item">⏱️ 60-70 min</span>
+      </div><a href="https://en.wikipedia.org/wiki/Field_hockey" target="_blank" rel="noopener noreferrer" class="game-wiki-link"> 📖 Learn More </a>
+     </div>
+     <div class="game-card" id="game-card-14">
+      <div class="game-icon">
+       🥍
+      </div>
+      <h3>Lacrosse</h3>
+      <p>Native American sport combining running, catching, and throwing. Excellent for coordination and endurance.</p>
+      <div class="game-meta"><span class="meta-item">👥 6-20 players</span> <span class="meta-item">⏱️ 60 min</span>
+      </div><a href="https://en.wikipedia.org/wiki/Lacrosse" target="_blank" rel="noopener noreferrer" class="game-wiki-link"> 📖 Learn More </a>
+     </div>
+     <div class="game-card" id="game-card-15">
+      <div class="game-icon">
+       🏐
+      </div>
+      <h3>Spikeball</h3>
+      <p>Modern 360-degree net sport that's easy to learn but challenging to master. Perfect for beach or park play.</p>
+      <div class="game-meta"><span class="meta-item">👥 2-4 players</span> <span class="meta-item">⏱️ 15-30 min</span>
+      </div><a href="https://en.wikipedia.org/wiki/Spikeball" target="_blank" rel="noopener noreferrer" class="game-wiki-link"> 📖 Learn More </a>
+     </div>
+     <div class="game-card" id="game-card-16">
+      <div class="game-icon">
+       🎯
+      </div>
+      <h3>Kubb (Viking Chess)</h3>
+      <p>Ancient Swedish lawn game involving wooden blocks and strategy. Perfect for family gatherings and parties.</p>
+      <div class="game-meta"><span class="meta-item">👥 2-12 players</span> <span class="meta-item">⏱️ 20-45 min</span>
+      </div><a href="https://en.wikipedia.org/wiki/Kubb" target="_blank" rel="noopener noreferrer" class="game-wiki-link"> 📖 Learn More </a>
+     </div>
+     <div class="game-card" id="game-card-17">
+      <div class="game-icon">
+       🏃‍♂️
+      </div>
+      <h3>Tag Variations</h3>
+      <p>Classic chase games with endless variations: freeze tag, flashlight tag, and zombie tag for all ages.</p>
+      <div class="game-meta"><span class="meta-item">👥 3-30 players</span> <span class="meta-item">⏱️ 15-45 min</span>
+      </div><a href="https://en.wikipedia.org/wiki/Tag_(game)" target="_blank" rel="noopener noreferrer" class="game-wiki-link"> 📖 Learn More </a>
+     </div>
+     <div class="game-card" id="game-card-18">
+      <div class="game-icon">
+       🪃
+      </div>
+      <h3>Boomerang</h3>
+      <p>Traditional Australian throwing stick that returns when thrown correctly. Develops hand-eye coordination.</p>
+      <div class="game-meta"><span class="meta-item">👥 1-6 players</span> <span class="meta-item">⏱️ 20-60 min</span>
+      </div><a href="https://en.wikipedia.org/wiki/Boomerang" target="_blank" rel="noopener noreferrer" class="game-wiki-link"> 📖 Learn More </a>
+     </div>
+     <div class="game-card" id="game-card-19">
+      <div class="game-icon">
+       🏏
+      </div>
+      <h3>Cricket</h3>
+      <p>Traditional bat-and-ball game popular worldwide. Builds patience, strategy, and team coordination skills.</p>
+      <div class="game-meta"><span class="meta-item">👥 6-22 players</span> <span class="meta-item">⏱️ 60-480 min</span>
+      </div><a href="https://en.wikipedia.org/wiki/Cricket" target="_blank" rel="noopener noreferrer" class="game-wiki-link"> 📖 Learn More </a>
+     </div>
+     <div class="game-card" id="game-card-20">
+      <div class="game-icon">
+       🥎
+      </div>
+      <h3>Softball/Baseball</h3>
+      <p>America's pastime adapted for recreational play. Great for building hand-eye coordination and teamwork.</p>
+      <div class="game-meta"><span class="meta-item">👥 6-18 players</span> <span class="meta-item">⏱️ 60-120 min</span>
+      </div><a href="https://en.wikipedia.org/wiki/Baseball" target="_blank" rel="noopener noreferrer" class="game-wiki-link"> 📖 Learn More </a>
+     </div>
+     <div class="game-card" id="game-card-21">
+      <div class="game-icon">
+       🏊‍♂️
+      </div>
+      <h3>Water Balloon Games</h3>
+      <p>Refreshing summer activities including water balloon toss, fights, and relay races. Perfect for hot days.</p>
+      <div class="game-meta"><span class="meta-item">👥 2-20 players</span> <span class="meta-item">⏱️ 15-60 min</span>
+      </div><a href="https://en.wikipedia.org/wiki/Water_balloon" target="_blank" rel="noopener noreferrer" class="game-wiki-link"> 📖 Learn More </a>
+     </div>
+     <div class="game-card" id="game-card-22">
+      <div class="game-icon">
+       🎪
+      </div>
+      <h3>Tug of War</h3>
+      <p>Classic strength and teamwork game using a rope. Builds cooperation and friendly competition spirit.</p>
+      <div class="game-meta"><span class="meta-item">👥 6-30 players</span> <span class="meta-item">⏱️ 5-20 min</span>
+      </div><a href="https://en.wikipedia.org/wiki/Tug_of_war" target="_blank" rel="noopener noreferrer" class="game-wiki-link"> 📖 Learn More </a>
+     </div>
+     <div class="game-card" id="game-card-23">
+      <div class="game-icon">
+       🏃‍♀️
+      </div>
+      <h3>Relay Races</h3>
+      <p>Team-based running competitions with various challenges. Builds speed, coordination, and team spirit.</p>
+      <div class="game-meta"><span class="meta-item">👥 4-40 players</span> <span class="meta-item">⏱️ 20-60 min</span>
+      </div><a href="https://en.wikipedia.org/wiki/Relay_race" target="_blank" rel="noopener noreferrer" class="game-wiki-link"> 📖 Learn More </a>
+     </div>
+     <div class="game-card" id="game-card-24">
+      <div class="game-icon">
+       🎪
+      </div>
+      <h3>Parkour</h3>
+      <p>Navigate obstacles using running, jumping, and climbing. Develops agility, strength, and creative movement.</p>
+      <div class="game-meta"><span class="meta-item">👥 1-10 players</span> <span class="meta-item">⏱️ 30-120 min</span>
+      </div><a href="https://en.wikipedia.org/wiki/Parkour" target="_blank" rel="noopener noreferrer" class="game-wiki-link"> 📖 Learn More </a>
+     </div>
+     <div class="game-card" id="game-card-25">
+      <div class="game-icon">
+       🎯
+      </div>
+      <h3>Disc Golf</h3>
+      <p>Throw specialized discs toward elevated metal baskets. Combines precision, strategy, and outdoor exploration.</p>
+      <div class="game-meta"><span class="meta-item">👥 1-8 players</span> <span class="meta-item">⏱️ 60-180 min</span>
+      </div><a href="https://en.wikipedia.org/wiki/Disc_golf" target="_blank" rel="noopener noreferrer" class="game-wiki-link"> 📖 Learn More </a>
+     </div>
+     <div class="game-card" id="game-card-26">
+      <div class="game-icon">
+       🏊‍♂️
+      </div>
+      <h3>Water Sports</h3>
+      <p>Swimming, water polo, and aquatic games. Perfect for hot weather and building cardiovascular fitness.</p>
+      <div class="game-meta"><span class="meta-item">👥 2-20 players</span> <span class="meta-item">⏱️ 30-120 min</span>
+      </div><a href="https://en.wikipedia.org/wiki/Water_sport" target="_blank" rel="noopener noreferrer" class="game-wiki-link"> 📖 Learn More </a>
+     </div>
+     <div class="game-card" id="game-card-27">
+      <div class="game-icon">
+       🧗‍♂️
+      </div>
+      <h3>Rock Climbing</h3>
+      <p>Scale natural or artificial rock formations. Builds strength, problem-solving skills, and confidence.</p>
+      <div class="game-meta"><span class="meta-item">👥 1-6 players</span> <span class="meta-item">⏱️ 60-240 min</span>
+      </div><a href="https://en.wikipedia.org/wiki/Rock_climbing" target="_blank" rel="noopener noreferrer" class="game-wiki-link"> 📖 Learn More </a>
+     </div>
+     <div class="game-card" id="game-card-28">
+      <div class="game-icon">
+       🚴‍♂️
+      </div>
+      <h3>Cycling Games</h3>
+      <p>Bike races, obstacle courses, and group rides. Excellent for endurance and exploring new areas.</p>
+      <div class="game-meta"><span class="meta-item">👥 1-20 players</span> <span class="meta-item">⏱️ 30-300 min</span>
+      </div><a href="https://en.wikipedia.org/wiki/Cycling" target="_blank" rel="noopener noreferrer" class="game-wiki-link"> 📖 Learn More </a>
+     </div>
+     <div class="game-card" id="game-card-29">
+      <div class="game-icon">
+       🏄‍♂️
+      </div>
+      <h3>Skateboarding</h3>
+      <p>Ride and perform tricks on skateboards. Develops balance, creativity, and perseverance.</p>
+      <div class="game-meta"><span class="meta-item">👥 1-15 players</span> <span class="meta-item">⏱️ 30-180 min</span>
+      </div><a href="https://en.wikipedia.org/wiki/Skateboarding" target="_blank" rel="noopener noreferrer" class="game-wiki-link"> 📖 Learn More </a>
+     </div>
+     <div class="game-card" id="game-card-30">
+      <div class="game-icon">
+       🎣
+      </div>
+      <h3>Fishing</h3>
+      <p>Catch fish using rods, reels, and bait. Teaches patience, nature appreciation, and relaxation techniques.</p>
+      <div class="game-meta"><span class="meta-item">👥 1-10 players</span> <span class="meta-item">⏱️ 60-480 min</span>
+      </div><a href="https://en.wikipedia.org/wiki/Fishing" target="_blank" rel="noopener noreferrer" class="game-wiki-link"> 📖 Learn More </a>
+     </div>
+    </div>
+   </section><!-- Benefits Section -->
+   <section class="benefits-section" id="benefits">
+    <h2 class="section-title" id="benefits-title">Why Play Outdoor Games?</h2>
+    <div class="benefits-grid">
+     <div class="benefit-card" id="benefit-1">
+      <div class="benefit-icon">
+       💪
+      </div>
+      <h4>Physical Fitness</h4>
+      <p>Improve cardiovascular health, strength, and endurance through active play</p>
+     </div>
+     <div class="benefit-card" id="benefit-2">
+      <div class="benefit-icon">
+       🧠
+      </div>
+      <h4>Mental Wellness</h4>
+      <p>Reduce stress and boost mood with outdoor activity and fresh air</p>
+     </div>
+     <div class="benefit-card" id="benefit-3">
+      <div class="benefit-icon">
+       👨‍👩‍👧‍👦
+      </div>
+      <h4>Social Connection</h4>
+      <p>Build friendships and strengthen bonds through team activities</p>
+     </div>
+     <div class="benefit-card" id="benefit-4">
+      <div class="benefit-icon">
+       🎯
+      </div>
+      <h4>Skill Development</h4>
+      <p>Enhance coordination, strategy, and problem-solving abilities</p>
+     </div>
+    </div>
+   </section><!-- Equipment Section -->
+   <section class="equipment-section" id="equipment">
+    <h2 class="section-title" id="equipment-title">Essential Equipment</h2>
+    <div class="equipment-grid">
+     <div class="equipment-card">
+      <div class="equipment-icon">
+       ⚽
+      </div>
+      <h4>Balls &amp; Sports Equipment</h4>
+      <p>Soccer balls, basketballs, volleyballs, frisbees, and tennis balls for various games</p>
+     </div>
+     <div class="equipment-card">
+      <div class="equipment-icon">
+       🥅
+      </div>
+      <h4>Goals &amp; Nets</h4>
+      <p>Portable goals, volleyball nets, badminton nets, and basketball hoops</p>
+     </div>
+     <div class="equipment-card">
+      <div class="equipment-icon">
+       🏓
+      </div>
+      <h4>Rackets &amp; Paddles</h4>
+      <p>Tennis rackets, badminton rackets, ping pong paddles, and pickleball paddles</p>
+     </div>
+     <div class="equipment-card">
+      <div class="equipment-icon">
+       🎯
+      </div>
+      <h4>Game Accessories</h4>
+      <p>Cones, flags, bean bags, chalk for marking, and timers for organized play</p>
+     </div>
+    </div>
+   </section><!-- Famous Players Section -->
+   <section class="players-section" id="players">
+    <h2 class="section-title" id="players-title">Legendary Athletes</h2>
+    <div class="players-grid">
+     <div class="player-card">
+      <div class="player-avatar">
+       ⚽
+      </div>
+      <h4>Lionel Messi</h4>
+      <div class="player-sport">
+       Soccer
+      </div>
+      <p>Argentine professional footballer widely regarded as one of the greatest players of all time. Winner of 8 Ballon d'Or awards.</p><a href="https://en.wikipedia.org/wiki/Lionel_Messi" target="_blank" rel="noopener noreferrer" class="wiki-link"> 📖 Read More </a>
+     </div>
+     <div class="player-card">
+      <div class="player-avatar">
+       🏀
+      </div>
+      <h4>Michael Jordan</h4>
+      <div class="player-sport">
+       Basketball
+      </div>
+      <p>American former professional basketball player and businessman. Led the Chicago Bulls to six NBA championships.</p><a href="https://en.wikipedia.org/wiki/Michael_Jordan" target="_blank" rel="noopener noreferrer" class="wiki-link"> 📖 Read More </a>
+     </div>
+     <div class="player-card">
+      <div class="player-avatar">
+       🎾
+      </div>
+      <h4>Serena Williams</h4>
+      <div class="player-sport">
+       Tennis
+      </div>
+      <p>American former professional tennis player with 23 Grand Slam singles titles, the most in the Open Era.</p><a href="https://en.wikipedia.org/wiki/Serena_Williams" target="_blank" rel="noopener noreferrer" class="wiki-link"> 📖 Read More </a>
+     </div>
+     <div class="player-card">
+      <div class="player-avatar">
+       🏐
+      </div>
+      <h4>Karch Kiraly</h4>
+      <div class="player-sport">
+       Volleyball
+      </div>
+      <p>American volleyball player and coach. The only person to win Olympic gold medals in both indoor and beach volleyball.</p><a href="https://en.wikipedia.org/wiki/Karch_Kiraly" target="_blank" rel="noopener noreferrer" class="wiki-link"> 📖 Read More </a>
+     </div>
+     <div class="player-card">
+      <div class="player-avatar">
+       🏸
+      </div>
+      <h4>Lin Dan</h4>
+      <div class="player-sport">
+       Badminton
+      </div>
+      <p>Chinese former professional badminton player. Two-time Olympic champion and five-time World champion.</p><a href="https://en.wikipedia.org/wiki/Lin_Dan" target="_blank" rel="noopener noreferrer" class="wiki-link"> 📖 Read More </a>
+     </div>
+     <div class="player-card">
+      <div class="player-avatar">
+       🏈
+      </div>
+      <h4>Tom Brady</h4>
+      <div class="player-sport">
+       American Football
+      </div>
+      <p>American former football quarterback who played 23 seasons in the NFL. Seven-time Super Bowl champion.</p><a href="https://en.wikipedia.org/wiki/Tom_Brady" target="_blank" rel="noopener noreferrer" class="wiki-link"> 📖 Read More </a>
+     </div>
+     <div class="player-card">
+      <div class="player-avatar">
+       🥏
+      </div>
+      <h4>Ken Westerfield</h4>
+      <div class="player-sport">
+       Frisbee
+      </div>
+      <p>American disc sports champion and pioneer who helped develop Ultimate Frisbee and disc golf into organized sports.</p><a href="https://en.wikipedia.org/wiki/Ken_Westerfield" target="_blank" rel="noopener noreferrer" class="wiki-link"> 📖 Read More </a>
+     </div>
+     <div class="player-card">
+      <div class="player-avatar">
+       🏓
+      </div>
+      <h4>Ma Long</h4>
+      <div class="player-sport">
+       Table Tennis
+      </div>
+      <p>Chinese professional table tennis player. Olympic champion and former world number one, known as "The Dragon".</p><a href="https://en.wikipedia.org/wiki/Ma_Long" target="_blank" rel="noopener noreferrer" class="wiki-link"> 📖 Read More </a>
+     </div>
+     <div class="player-card">
+      <div class="player-avatar">
+       🏹
+      </div>
+      <h4>Brady Ellison</h4>
+      <div class="player-sport">
+       Archery
+      </div>
+      <p>American archer and Olympic silver medalist. Three-time World Archery Championships winner and world record holder.</p><a href="https://en.wikipedia.org/wiki/Brady_Ellison" target="_blank" rel="noopener noreferrer" class="wiki-link"> 📖 Read More </a>
+     </div>
+     <div class="player-card">
+      <div class="player-avatar">
+       🏏
+      </div>
+      <h4>Sachin Tendulkar</h4>
+      <div class="player-sport">
+       Cricket
+      </div>
+      <p>Indian cricket legend known as the "Master Blaster." Holds numerous batting records and is considered one of cricket's greatest players.</p><a href="https://en.wikipedia.org/wiki/Sachin_Tendulkar" target="_blank" rel="noopener noreferrer" class="wiki-link"> 📖 Read More </a>
+     </div>
+     <div class="player-card">
+      <div class="player-avatar">
+       🥎
+      </div>
+      <h4>Babe Ruth</h4>
+      <div class="player-sport">
+       Baseball
+      </div>
+      <p>American baseball legend who revolutionized the sport with his home run hitting. Known as "The Sultan of Swat."</p><a href="https://en.wikipedia.org/wiki/Babe_Ruth" target="_blank" rel="noopener noreferrer" class="wiki-link"> 📖 Read More </a>
+     </div>
+     <div class="player-card">
+      <div class="player-avatar">
+       🏑
+      </div>
+      <h4>Dhyan Chand</h4>
+      <div class="player-sport">
+       Field Hockey
+      </div>
+      <p>Indian field hockey player known as "The Wizard." Led India to three Olympic gold medals and scored over 1,000 goals.</p><a href="https://en.wikipedia.org/wiki/Dhyan_Chand" target="_blank" rel="noopener noreferrer" class="wiki-link"> 📖 Read More </a>
+     </div>
+     <div class="player-card">
+      <div class="player-avatar">
+       🥍
+      </div>
+      <h4>Gary Gait</h4>
+      <div class="player-sport">
+       Lacrosse
+      </div>
+      <p>Canadian lacrosse player considered one of the greatest of all time. Revolutionized the sport with innovative techniques.</p><a href="https://en.wikipedia.org/wiki/Gary_Gait" target="_blank" rel="noopener noreferrer" class="wiki-link"> 📖 Read More </a>
+     </div>
+     <div class="player-card">
+      <div class="player-avatar">
+       🧗‍♂️
+      </div>
+      <h4>Alex Honnold</h4>
+      <div class="player-sport">
+       Rock Climbing
+      </div>
+      <p>American rock climber famous for free solo climbing. First person to free solo climb El Capitan in Yosemite.</p><a href="https://en.wikipedia.org/wiki/Alex_Honnold" target="_blank" rel="noopener noreferrer" class="wiki-link"> 📖 Read More </a>
+     </div>
+    </div>
+   </section><!-- Shopping Section -->
+   <section class="shopping-section" id="shopping">
+    <h2 class="section-title" id="shopping-title">Shop Sports Equipment</h2>
+    <div class="shopping-grid">
+     <div class="shop-card">
+      <div class="shop-logo">
+       🏃
+      </div>
+      <h4>Dick's Sporting Goods</h4>
+      <p>America's largest sporting goods retailer with everything from balls and rackets to team uniforms and outdoor gear.</p><a href="https://www.dickssportinggoods.com" target="_blank" rel="noopener noreferrer" class="shop-link"> 🛒 Shop Now </a>
+     </div>
+     <div class="shop-card">
+      <div class="shop-logo">
+       ⚽
+      </div>
+      <h4>Sports Direct</h4>
+      <p>UK's leading sports retailer offering top brands at competitive prices for all your outdoor sports needs.</p><a href="https://www.sportsdirect.com" target="_blank" rel="noopener noreferrer" class="shop-link"> 🛒 Shop Now </a>
+     </div>
+     <div class="shop-card">
+      <div class="shop-logo">
+       🏀
+      </div>
+      <h4>Decathlon</h4>
+      <p>French sporting goods retailer known for affordable, quality equipment across all sports and outdoor activities.</p><a href="https://www.decathlon.com" target="_blank" rel="noopener noreferrer" class="shop-link"> 🛒 Shop Now </a>
+     </div>
+     <div class="shop-card">
+      <div class="shop-logo">
+       🎾
+      </div>
+      <h4>Amazon Sports</h4>
+      <p>Vast selection of sports equipment from all major brands with convenient delivery and customer reviews.</p><a href="https://www.amazon.com/sports-outdoors" target="_blank" rel="noopener noreferrer" class="shop-link"> 🛒 Shop Now </a>
+     </div>
+     <div class="shop-card">
+      <div class="shop-logo">
+       🏐
+      </div>
+      <h4>Big 5 Sporting Goods</h4>
+      <p>West Coast sporting goods chain specializing in team sports, outdoor recreation, and fitness equipment.</p><a href="https://www.big5sportinggoods.com" target="_blank" rel="noopener noreferrer" class="shop-link"> 🛒 Shop Now </a>
+     </div>
+     <div class="shop-card">
+      <div class="shop-logo">
+       🏸
+      </div>
+      <h4>Play It Again Sports</h4>
+      <p>Buy and sell new and used sporting goods. Great for finding quality equipment at budget-friendly prices.</p><a href="https://www.playitagainsports.com" target="_blank" rel="noopener noreferrer" class="shop-link"> 🛒 Shop Now </a>
+     </div>
+     <div class="shop-card">
+      <div class="shop-logo">
+       🎯
+      </div>
+      <h4>REI Co-op</h4>
+      <p>Outdoor recreation equipment and clothing. Specializes in camping, hiking, climbing, and adventure sports gear.</p><a href="https://www.rei.com" target="_blank" rel="noopener noreferrer" class="shop-link"> 🛒 Shop Now </a>
+     </div>
+     <div class="shop-card">
+      <div class="shop-logo">
+       🏊‍♂️
+      </div>
+      <h4>Modell's Sporting Goods</h4>
+      <p>Northeast sporting goods retailer with a wide selection of team sports equipment and athletic apparel.</p><a href="https://www.modells.com" target="_blank" rel="noopener noreferrer" class="shop-link"> 🛒 Shop Now </a>
+     </div>
+     <div class="shop-card">
+      <div class="shop-logo">
+       🚴‍♂️
+      </div>
+      <h4>Walmart Sports</h4>
+      <p>Affordable sporting goods and outdoor equipment for families. Great selection of basic sports gear and accessories.</p><a href="https://www.walmart.com/cp/sports-outdoors" target="_blank" rel="noopener noreferrer" class="shop-link"> 🛒 Shop Now </a>
+     </div>
+    </div>
+   </section><!-- Stadiums Section -->
+   <section class="stadiums-section" id="stadiums">
+    <h2 class="section-title" id="stadiums-title">Iconic Sports Stadiums</h2>
+    <div class="stadiums-grid">
+     <div class="stadium-card">
+      <div class="stadium-image">
+       🏟️
+      </div>
+      <div class="stadium-content">
+       <h4>Wembley Stadium</h4>
+       <div class="stadium-location">
+        📍 London, England
+       </div>
+       <p>The home of football, hosting major tournaments and England national team matches. Known for its iconic arch and 90,000 capacity.</p>
+       <div class="stadium-specs"><span class="spec-item">👥 90,000 capacity</span> <span class="spec-item">⚽ Football</span>
+       </div>
+       <div class="stadium-actions"><a href="https://maps.google.com/?q=Wembley+Stadium+London" target="_blank" rel="noopener noreferrer" class="map-link"> 🗺️ View Map </a> <a href="https://maps.google.com/dir//Wembley+Stadium+London" target="_blank" rel="noopener noreferrer" class="directions-link"> 🧭 Get Directions </a>
+       </div>
+      </div>
+     </div>
+     <div class="stadium-card">
+      <div class="stadium-image">
+       🏀
+      </div>
+      <div class="stadium-content">
+       <h4>Madison Square Garden</h4>
+       <div class="stadium-location">
+        📍 New York City, USA
+       </div>
+       <p>The world's most famous arena, home to the Knicks and Rangers. Located in the heart of Manhattan above Penn Station.</p>
+       <div class="stadium-specs"><span class="spec-item">👥 20,789 capacity</span> <span class="spec-item">🏀 Basketball</span>
+       </div>
+       <div class="stadium-actions"><a href="https://maps.google.com/?q=Madison+Square+Garden+New+York" target="_blank" rel="noopener noreferrer" class="map-link"> 🗺️ View Map </a> <a href="https://maps.google.com/dir//Madison+Square+Garden+New+York" target="_blank" rel="noopener noreferrer" class="directions-link"> 🧭 Get Directions </a>
+       </div>
+      </div>
+     </div>
+     <div class="stadium-card">
+      <div class="stadium-image">
+       🎾
+      </div>
+      <div class="stadium-content">
+       <h4>Centre Court, Wimbledon</h4>
+       <div class="stadium-location">
+        📍 London, England
+       </div>
+       <p>The most prestigious tennis court in the world, hosting Wimbledon finals since 1922. Features a retractable roof added in 2009.</p>
+       <div class="stadium-specs"><span class="spec-item">👥 15,000 capacity</span> <span class="spec-item">🎾 Tennis</span>
+       </div>
+       <div class="stadium-actions"><a href="https://maps.google.com/?q=Wimbledon+Centre+Court+London" target="_blank" rel="noopener noreferrer" class="map-link"> 🗺️ View Map </a> <a href="https://maps.google.com/dir//Wimbledon+Centre+Court+London" target="_blank" rel="noopener noreferrer" class="directions-link"> 🧭 Get Directions </a>
+       </div>
+      </div>
+     </div>
+     <div class="stadium-card">
+      <div class="stadium-image">
+       🏈
+      </div>
+      <div class="stadium-content">
+       <h4>Lambeau Field</h4>
+       <div class="stadium-location">
+        📍 Green Bay, Wisconsin, USA
+       </div>
+       <p>The frozen tundra, home of the Green Bay Packers since 1957. Famous for its cold weather games and passionate fanbase.</p>
+       <div class="stadium-specs"><span class="spec-item">👥 81,441 capacity</span> <span class="spec-item">🏈 American Football</span>
+       </div>
+       <div class="stadium-actions"><a href="https://maps.google.com/?q=Lambeau+Field+Green+Bay" target="_blank" rel="noopener noreferrer" class="map-link"> 🗺️ View Map </a> <a href="https://maps.google.com/dir//Lambeau+Field+Green+Bay" target="_blank" rel="noopener noreferrer" class="directions-link"> 🧭 Get Directions </a>
+       </div>
+      </div>
+     </div>
+     <div class="stadium-card">
+      <div class="stadium-image">
+       🏐
+      </div>
+      <div class="stadium-content">
+       <h4>Maracanãzinho</h4>
+       <div class="stadium-location">
+        📍 Rio de Janeiro, Brazil
+       </div>
+       <p>Indoor arena next to the famous Maracanã Stadium, hosting volleyball, basketball, and other indoor sports events.</p>
+       <div class="stadium-specs"><span class="spec-item">👥 11,800 capacity</span> <span class="spec-item">🏐 Volleyball</span>
+       </div>
+       <div class="stadium-actions"><a href="https://maps.google.com/?q=Maracanãzinho+Rio+de+Janeiro" target="_blank" rel="noopener noreferrer" class="map-link"> 🗺️ View Map </a> <a href="https://maps.google.com/dir//Maracanãzinho+Rio+de+Janeiro" target="_blank" rel="noopener noreferrer" class="directions-link"> 🧭 Get Directions </a>
+       </div>
+      </div>
+     </div>
+     <div class="stadium-card">
+      <div class="stadium-image">
+       🏸
+      </div>
+      <div class="stadium-content">
+       <h4>Istora Senayan</h4>
+       <div class="stadium-location">
+        📍 Jakarta, Indonesia
+       </div>
+       <p>Premier badminton venue in Southeast Asia, regularly hosting BWF tournaments and Indonesian national team matches.</p>
+       <div class="stadium-specs"><span class="spec-item">👥 7,166 capacity</span> <span class="spec-item">🏸 Badminton</span>
+       </div>
+       <div class="stadium-actions"><a href="https://maps.google.com/?q=Istora+Senayan+Jakarta" target="_blank" rel="noopener noreferrer" class="map-link"> 🗺️ View Map </a> <a href="https://maps.google.com/dir//Istora+Senayan+Jakarta" target="_blank" rel="noopener noreferrer" class="directions-link"> 🧭 Get Directions </a>
+       </div>
+      </div>
+     </div>
+     <div class="stadium-card">
+      <div class="stadium-image">
+       🏏
+      </div>
+      <div class="stadium-content">
+       <h4>Lord's Cricket Ground</h4>
+       <div class="stadium-location">
+        📍 London, England
+       </div>
+       <p>The "Home of Cricket" since 1814. Features the famous Lord's slope and hosts major cricket matches including finals.</p>
+       <div class="stadium-specs"><span class="spec-item">👥 31,100 capacity</span> <span class="spec-item">🏏 Cricket</span>
+       </div>
+       <div class="stadium-actions"><a href="https://maps.google.com/?q=Lords+Cricket+Ground+London" target="_blank" rel="noopener noreferrer" class="map-link"> 🗺️ View Map </a> <a href="https://maps.google.com/dir//Lords+Cricket+Ground+London" target="_blank" rel="noopener noreferrer" class="directions-link"> 🧭 Get Directions </a>
+       </div>
+      </div>
+     </div>
+     <div class="stadium-card">
+      <div class="stadium-image">
+       🏟️
+      </div>
+      <div class="stadium-content">
+       <h4>Camp Nou</h4>
+       <div class="stadium-location">
+        📍 Barcelona, Spain
+       </div>
+       <p>Europe's largest stadium and home to FC Barcelona. Known for its incredible atmosphere and passionate fans.</p>
+       <div class="stadium-specs"><span class="spec-item">👥 99,354 capacity</span> <span class="spec-item">⚽ Football</span>
+       </div>
+       <div class="stadium-actions"><a href="https://maps.google.com/?q=Camp+Nou+Barcelona" target="_blank" rel="noopener noreferrer" class="map-link"> 🗺️ View Map </a> <a href="https://maps.google.com/dir//Camp+Nou+Barcelona" target="_blank" rel="noopener noreferrer" class="directions-link"> 🧭 Get Directions </a>
+       </div>
+      </div>
+     </div>
+     <div class="stadium-card">
+      <div class="stadium-image">
+       🏹
+      </div>
+      <div class="stadium-content">
+       <h4>Lord's Archery Range</h4>
+       <div class="stadium-location">
+        📍 Tokyo, Japan
+       </div>
+       <p>Olympic archery venue featuring traditional Japanese design. Hosted the 2020 Olympics archery competitions.</p>
+       <div class="stadium-specs"><span class="spec-item">👥 5,600 capacity</span> <span class="spec-item">🏹 Archery</span>
+       </div>
+       <div class="stadium-actions"><a href="https://maps.google.com/?q=Yumenoshima+Park+Archery+Field+Tokyo" target="_blank" rel="noopener noreferrer" class="map-link"> 🗺️ View Map </a> <a href="https://maps.google.com/dir//Yumenoshima+Park+Archery+Field+Tokyo" target="_blank" rel="noopener noreferrer" class="directions-link"> 🧭 Get Directions </a>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Tips Section -->
+   <section class="tips-section" id="tips">
+    <h2 class="section-title" id="tips-title">Pro Tips for Outdoor Fun</h2>
+    <div class="tips-container">
+     <div class="tip-card">
+      <div class="tip-number">
+       1
+      </div>
+      <h4>Safety First</h4>
+      <p>Always warm up before playing, stay hydrated, and check the playing area for hazards. Wear appropriate footwear and protective gear when needed.</p>
+     </div>
+     <div class="tip-card">
+      <div class="tip-number">
+       2
+      </div>
+      <h4>Weather Awareness</h4>
+      <p>Check weather conditions before heading out. Have backup indoor activities ready and avoid playing in extreme heat or storms.</p>
+     </div>
+     <div class="tip-card">
+      <div class="tip-number">
+       3
+      </div>
+      <h4>Include Everyone</h4>
+      <p>Modify rules to accommodate different skill levels and physical abilities. The goal is fun for everyone, not just competition.</p>
+     </div>
+     <div class="tip-card">
+      <div class="tip-number">
+       4
+      </div>
+      <h4>Start Simple</h4>
+      <p>Begin with basic rules and equipment. As players get comfortable, you can add complexity and introduce new variations.</p>
+     </div>
+     <div class="tip-card">
+      <div class="tip-number">
+       5
+      </div>
+      <h4>Stay Organized</h4>
+      <p>Keep equipment in good condition and have a designated storage area. Create a rotation system for popular games and equipment.</p>
+     </div>
+     <div class="tip-card">
+      <div class="tip-number">
+       6
+      </div>
+      <h4>Mix It Up</h4>
+      <p>Rotate between different types of games to keep things interesting. Combine competitive and cooperative activities for variety.</p>
+     </div>
+     <div class="tip-card">
+      <div class="tip-number">
+       7
+      </div>
+      <h4>Respect the Environment</h4>
+      <p>Leave no trace when playing outdoors. Clean up after activities and respect wildlife and natural habitats.</p>
+     </div>
+     <div class="tip-card">
+      <div class="tip-number">
+       8
+      </div>
+      <h4>Build Community</h4>
+      <p>Organize regular game sessions and tournaments. Create social media groups to coordinate activities and share experiences.</p>
+     </div>
+     <div class="tip-card">
+      <div class="tip-number">
+       9
+      </div>
+      <h4>Document the Fun</h4>
+      <p>Take photos and videos to capture memories. Create highlight reels and share achievements to motivate continued participation.</p>
+     </div>
+     <div class="tip-card">
+      <div class="tip-number">
+       10
+      </div>
+      <h4>Learn from Others</h4>
+      <p>Watch tutorials, attend workshops, and learn from experienced players. Continuous improvement makes games more enjoyable.</p>
+     </div>
+     <div class="tip-card">
+      <div class="tip-number">
+       11
+      </div>
+      <h4>Adapt for Seasons</h4>
+      <p>Have different games ready for various weather conditions. Indoor alternatives and seasonal activities keep the fun going year-round.</p>
+     </div>
+     <div class="tip-card">
+      <div class="tip-number">
+       12
+      </div>
+      <h4>Celebrate Achievements</h4>
+      <p>Recognize improvements and milestones, not just victories. Positive reinforcement encourages continued participation and skill development.</p>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer id="footer">
+    <p id="footer-text">Get outside and play! © 2024 Outdoor Games Hub</p>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      background_color: "#0f766e",
+      surface_color: "#ffffff",
+      text_color: "#1f2937",
+      primary_action_color: "#f59e0b",
+      secondary_action_color: "#14b8a6",
+      font_family: "Inter",
+      font_size: 16,
+      site_title: "Outdoor Games Hub",
+      hero_headline: "Discover the Joy of Outdoor Play",
+      hero_subheadline: "Explore exciting games that bring people together, promote fitness, and create lasting memories in the great outdoors",
+      cta_button: "Explore Games",
+      featured_title: "Popular Outdoor Games",
+      benefits_title: "Why Play Outdoor Games?",
+      equipment_title: "Essential Equipment",
+      shopping_title: "Shop Sports Equipment",
+      players_title: "Legendary Athletes",
+      stadiums_title: "Iconic Sports Stadiums",
+      tips_title: "Pro Tips for Outdoor Fun",
+      footer_text: "Get outside and play! © 2024 Outdoor Games Hub"
+    };
+
+    async function onConfigChange(config) {
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseFontStack = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif';
+      const fontFamily = `${customFont}, ${baseFontStack}`;
+      const baseSize = config.font_size || defaultConfig.font_size;
+
+      const backgroundColor = config.background_color || defaultConfig.background_color;
+      const surfaceColor = config.surface_color || defaultConfig.surface_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const primaryActionColor = config.primary_action_color || defaultConfig.primary_action_color;
+      const secondaryActionColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+
+      // Apply colors
+      document.body.style.backgroundColor = backgroundColor;
+      document.body.style.color = textColor;
+
+      const nav = document.getElementById('nav');
+      nav.style.backgroundColor = `${backgroundColor}dd`;
+      nav.style.color = textColor;
+
+      const logo = document.querySelector('.logo');
+      logo.style.color = textColor;
+
+      const navLinks = document.querySelectorAll('.nav-links a');
+      navLinks.forEach(link => {
+        link.style.color = textColor;
+      });
+
+      const hero = document.getElementById('hero');
+      hero.style.backgroundColor = backgroundColor;
+      hero.style.color = textColor;
+
+      const ctaButton = document.getElementById('cta-button');
+      ctaButton.style.backgroundColor = primaryActionColor;
+      ctaButton.style.color = '#ffffff';
+
+      const featuredSection = document.querySelector('.featured-section');
+      featuredSection.style.backgroundColor = surfaceColor;
+      featuredSection.style.color = textColor;
+
+      const gameCards = document.querySelectorAll('.game-card');
+      gameCards.forEach(card => {
+        card.style.backgroundColor = backgroundColor;
+        card.style.color = textColor;
+      });
+
+      const gameWikiLinks = document.querySelectorAll('.game-wiki-link');
+      gameWikiLinks.forEach(link => {
+        link.style.backgroundColor = secondaryActionColor;
+        link.style.color = '#ffffff';
+      });
+
+      const benefitsSection = document.querySelector('.benefits-section');
+      benefitsSection.style.backgroundColor = backgroundColor;
+      benefitsSection.style.color = textColor;
+
+      const benefitCards = document.querySelectorAll('.benefit-card');
+      benefitCards.forEach(card => {
+        card.style.backgroundColor = surfaceColor;
+        card.style.color = textColor;
+      });
+
+      const equipmentSection = document.querySelector('.equipment-section');
+      equipmentSection.style.backgroundColor = surfaceColor;
+      equipmentSection.style.color = textColor;
+
+      const equipmentCards = document.querySelectorAll('.equipment-card');
+      equipmentCards.forEach(card => {
+        card.style.backgroundColor = backgroundColor;
+        card.style.color = textColor;
+      });
+
+      const playersSection = document.querySelector('.players-section');
+      playersSection.style.backgroundColor = backgroundColor;
+      playersSection.style.color = textColor;
+
+      const playerCards = document.querySelectorAll('.player-card');
+      playerCards.forEach(card => {
+        card.style.backgroundColor = surfaceColor;
+        card.style.color = textColor;
+      });
+
+      const playerAvatars = document.querySelectorAll('.player-avatar');
+      playerAvatars.forEach(avatar => {
+        avatar.style.backgroundColor = primaryActionColor;
+        avatar.style.color = '#ffffff';
+      });
+
+      const wikiLinks = document.querySelectorAll('.wiki-link');
+      wikiLinks.forEach(link => {
+        link.style.backgroundColor = secondaryActionColor;
+        link.style.color = '#ffffff';
+      });
+
+      const shoppingSection = document.querySelector('.shopping-section');
+      shoppingSection.style.backgroundColor = backgroundColor;
+      shoppingSection.style.color = textColor;
+
+      const shopCards = document.querySelectorAll('.shop-card');
+      shopCards.forEach(card => {
+        card.style.backgroundColor = surfaceColor;
+        card.style.color = textColor;
+      });
+
+      const shopLinks = document.querySelectorAll('.shop-link');
+      shopLinks.forEach(link => {
+        link.style.backgroundColor = primaryActionColor;
+        link.style.color = '#ffffff';
+      });
+
+      const stadiumsSection = document.querySelector('.stadiums-section');
+      stadiumsSection.style.backgroundColor = surfaceColor;
+      stadiumsSection.style.color = textColor;
+
+      const stadiumCards = document.querySelectorAll('.stadium-card');
+      stadiumCards.forEach(card => {
+        card.style.backgroundColor = backgroundColor;
+        card.style.color = textColor;
+      });
+
+      const stadiumImages = document.querySelectorAll('.stadium-image');
+      stadiumImages.forEach(image => {
+        image.style.background = `linear-gradient(135deg, ${primaryActionColor} 0%, ${secondaryActionColor} 100%)`;
+        image.style.color = '#ffffff';
+      });
+
+      const mapLinks = document.querySelectorAll('.map-link');
+      mapLinks.forEach(link => {
+        link.style.backgroundColor = primaryActionColor;
+        link.style.color = '#ffffff';
+      });
+
+      const directionsLinks = document.querySelectorAll('.directions-link');
+      directionsLinks.forEach(link => {
+        link.style.backgroundColor = secondaryActionColor;
+        link.style.color = '#ffffff';
+      });
+
+      const tipsSection = document.querySelector('.tips-section');
+      tipsSection.style.backgroundColor = backgroundColor;
+      tipsSection.style.color = textColor;
+
+      const tipCards = document.querySelectorAll('.tip-card');
+      tipCards.forEach(card => {
+        card.style.backgroundColor = surfaceColor;
+        card.style.color = textColor;
+      });
+
+      const tipNumbers = document.querySelectorAll('.tip-number');
+      tipNumbers.forEach(number => {
+        number.style.backgroundColor = primaryActionColor;
+        number.style.color = '#ffffff';
+      });
+
+      const footer = document.getElementById('footer');
+      footer.style.backgroundColor = surfaceColor;
+      footer.style.color = textColor;
+
+      // Apply fonts
+      document.body.style.fontFamily = fontFamily;
+
+      // Apply font sizes
+      document.querySelector('.logo').style.fontSize = `${baseSize * 1.5}px`;
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.style.fontSize = `${baseSize}px`;
+      });
+      document.querySelector('.hero h1').style.fontSize = `${baseSize * 2.2}px`;
+      document.querySelector('.hero p').style.fontSize = `${baseSize * 1.25}px`;
+      document.querySelector('.cta-button').style.fontSize = `${baseSize * 1.1}px`;
+      document.querySelectorAll('.section-title').forEach(title => {
+        title.style.fontSize = `${baseSize * 2}px`;
+      });
+      document.querySelectorAll('.game-card h3').forEach(h3 => {
+        h3.style.fontSize = `${baseSize * 1.5}px`;
+      });
+      document.querySelectorAll('.game-card p').forEach(p => {
+        p.style.fontSize = `${baseSize}px`;
+      });
+      document.querySelectorAll('.game-meta').forEach(meta => {
+        meta.style.fontSize = `${baseSize * 0.9}px`;
+      });
+      document.querySelectorAll('.benefit-card h4').forEach(h4 => {
+        h4.style.fontSize = `${baseSize * 1.25}px`;
+      });
+      document.querySelectorAll('.benefit-card p').forEach(p => {
+        p.style.fontSize = `${baseSize}px`;
+      });
+      document.querySelectorAll('.equipment-card h4').forEach(h4 => {
+        h4.style.fontSize = `${baseSize * 1.3}px`;
+      });
+      document.querySelectorAll('.equipment-card p').forEach(p => {
+        p.style.fontSize = `${baseSize}px`;
+      });
+      document.querySelectorAll('.player-card h4').forEach(h4 => {
+        h4.style.fontSize = `${baseSize * 1.3}px`;
+      });
+      document.querySelectorAll('.player-sport').forEach(sport => {
+        sport.style.fontSize = `${baseSize * 0.9}px`;
+      });
+      document.querySelectorAll('.player-card p').forEach(p => {
+        p.style.fontSize = `${baseSize}px`;
+      });
+      document.querySelectorAll('.wiki-link').forEach(link => {
+        link.style.fontSize = `${baseSize * 0.9}px`;
+      });
+      document.querySelectorAll('.shop-card h4').forEach(h4 => {
+        h4.style.fontSize = `${baseSize * 1.3}px`;
+      });
+      document.querySelectorAll('.shop-card p').forEach(p => {
+        p.style.fontSize = `${baseSize}px`;
+      });
+      document.querySelectorAll('.shop-link').forEach(link => {
+        link.style.fontSize = `${baseSize * 0.9}px`;
+      });
+      document.querySelectorAll('.stadium-card h4').forEach(h4 => {
+        h4.style.fontSize = `${baseSize * 1.4}px`;
+      });
+      document.querySelectorAll('.stadium-location').forEach(location => {
+        location.style.fontSize = `${baseSize * 0.9}px`;
+      });
+      document.querySelectorAll('.stadium-card p').forEach(p => {
+        p.style.fontSize = `${baseSize}px`;
+      });
+      document.querySelectorAll('.stadium-specs').forEach(specs => {
+        specs.style.fontSize = `${baseSize * 0.85}px`;
+      });
+      document.querySelectorAll('.map-link, .directions-link').forEach(link => {
+        link.style.fontSize = `${baseSize * 0.9}px`;
+      });
+      document.querySelectorAll('.tip-card h4').forEach(h4 => {
+        h4.style.fontSize = `${baseSize * 1.25}px`;
+      });
+      document.querySelectorAll('.tip-card p').forEach(p => {
+        p.style.fontSize = `${baseSize}px`;
+      });
+      document.querySelector('footer p').style.fontSize = `${baseSize}px`;
+
+      // Apply text content
+      document.getElementById('site-title').textContent = config.site_title || defaultConfig.site_title;
+      document.getElementById('hero-headline').textContent = config.hero_headline || defaultConfig.hero_headline;
+      document.getElementById('hero-subheadline').textContent = config.hero_subheadline || defaultConfig.hero_subheadline;
+      document.getElementById('cta-button').textContent = config.cta_button || defaultConfig.cta_button;
+      document.getElementById('featured-title').textContent = config.featured_title || defaultConfig.featured_title;
+      document.getElementById('benefits-title').textContent = config.benefits_title || defaultConfig.benefits_title;
+      document.getElementById('equipment-title').textContent = config.equipment_title || defaultConfig.equipment_title;
+      document.getElementById('shopping-title').textContent = config.shopping_title || defaultConfig.shopping_title;
+      document.getElementById('players-title').textContent = config.players_title || defaultConfig.players_title;
+      document.getElementById('stadiums-title').textContent = config.stadiums_title || defaultConfig.stadiums_title;
+      document.getElementById('tips-title').textContent = config.tips_title || defaultConfig.tips_title;
+      document.getElementById('footer-text').textContent = config.footer_text || defaultConfig.footer_text;
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.surface_color || defaultConfig.surface_color,
+            set: (value) => {
+              config.surface_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ surface_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.primary_action_color || defaultConfig.primary_action_color,
+            set: (value) => {
+              config.primary_action_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ primary_action_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+            set: (value) => {
+              config.secondary_action_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ secondary_action_color: value });
+              }
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => {
+            config.font_family = value;
+            if (window.elementSdk) {
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => {
+            config.font_size = value;
+            if (window.elementSdk) {
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["site_title", config.site_title || defaultConfig.site_title],
+        ["hero_headline", config.hero_headline || defaultConfig.hero_headline],
+        ["hero_subheadline", config.hero_subheadline || defaultConfig.hero_subheadline],
+        ["cta_button", config.cta_button || defaultConfig.cta_button],
+        ["featured_title", config.featured_title || defaultConfig.featured_title],
+        ["benefits_title", config.benefits_title || defaultConfig.benefits_title],
+        ["equipment_title", config.equipment_title || defaultConfig.equipment_title],
+        ["shopping_title", config.shopping_title || defaultConfig.shopping_title],
+        ["players_title", config.players_title || defaultConfig.players_title],
+        ["stadiums_title", config.stadiums_title || defaultConfig.stadiums_title],
+        ["tips_title", config.tips_title || defaultConfig.tips_title],
+        ["footer_text", config.footer_text || defaultConfig.footer_text]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+
+    // Smooth scroll for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // CTA button scroll
+    document.getElementById('cta-button').addEventListener('click', function(e) {
+      e.preventDefault();
+      const gamesSection = document.getElementById('games');
+      if (gamesSection) {
+        gamesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99a48f8be514a7aa',t:'MTc2MjQzMTc5Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>a
